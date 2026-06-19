@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REN Action Plan - Complete Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a0a0a0;
+            margin-bottom: 30px;
+        }
+
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .goal-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .goal-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(102, 126, 234, 0.6);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .goal-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .goal-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .goal-deadline {
+            font-size: 0.9rem;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .goal-metric {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #667eea;
+            margin: 15px 0;
+        }
+
+        .section {
+            margin-top: 60px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #ffffff;
+            padding-left: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .tool-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .tool-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-3px);
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .tool-icon {
+            font-size: 2.5rem;
+        }
+
+        .tool-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .tool-link {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .tool-link:hover {
+            text-decoration: underline;
+        }
+
+        .tool-description {
+            color: #b0b0b0;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .tool-features {
+            list-style: none;
+        }
+
+        .tool-features li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #d0d0d0;
+            font-size: 0.9rem;
+        }
+
+        .tool-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .day-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .day-card::before {
+            content: '';
+            position: absolute;
+            left: -33px;
+            top: 30px;
+            width: 16px;
+            height: 16px;
+            background: #667eea;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .day-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(5px);
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .day-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .day-date {
+            font-size: 1rem;
+            color: #a0a0a0;
+        }
+
+        .day-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .task-list {
+            list-style: none;
+        }
+
+        .task-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border-left: 3px solid #667eea;
+        }
+
+        .task-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .task-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .task-checkbox:hover {
+            background: rgba(102, 126, 234, 0.2);
+        }
+
+        .task-checkbox.checked {
+            background: #667eea;
+            border-color: #667eea;
+        }
+
+        .task-text {
+            flex: 1;
+            color: #e0e0e0;
+            font-weight: 500;
+        }
+
+        .task-priority {
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .priority-high {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+
+        .priority-medium {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+        }
+
+        .priority-low {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+        }
+
+        .task-details {
+            margin-left: 35px;
+            margin-top: 10px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .task-details-title {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+        }
+
+        .task-details ul {
+            margin-left: 20px;
+            color: #b0b0b0;
+        }
+
+        .task-details li {
+            padding: 4px 0;
+        }
+
+        .template-box {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .template-title {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .template-code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 12px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #d0d0d0;
+            white-space: pre-wrap;
+            line-height: 1.5;
+        }
+
+        .task-item.completed {
+            opacity: 0.5;
+        }
+
+        .task-item.completed .task-text {
+            text-decoration: line-through;
+        }
+
+        .progress-section {
+            margin-top: 60px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.1);
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .metric-card {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .metric-label {
+            font-size: 0.9rem;
+            color: #a0a0a0;
+            margin-top: 5px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px;
+            color: #a0a0a0;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .day-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .timeline {
+                padding-left: 30px;
+            }
+
+            .day-card::before {
+                left: -23px;
+                width: 12px;
+                height: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏠 REN Complete Action Plan</h1>
+            <p class="subtitle">June 20-30, 2026 | Nurul Nadiah</p>
+            
+            <div class="goals-grid">
+                <div class="goal-card">
+                    <div class="goal-icon">📋</div>
+                    <div class="goal-title">Get Listings</div>
+                    <div class="goal-deadline">Within 1 Week</div>
+                    <div class="goal-metric">5+</div>
+                    <p>Quality listings from owners</p>
+                </div>
+                
+                <div class="goal-card">
+                    <div class="goal-icon">👥</div>
+                    <div class="goal-title">Quality Prospects</div>
+                    <div class="goal-deadline">Within 1 Week</div>
+                    <div class="goal-metric">10+</div>
+                    <p>Ready buyers/tenants</p>
+                </div>
+                
+                <div class="goal-card">
+                    <div class="goal-icon">🎯</div>
+                    <div class="goal-title">Close Deals</div>
+                    <div class="goal-deadline">Before 30 June</div>
+                    <div class="goal-metric">2</div>
+                    <p>Properties sold/rented</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="section">
+            <h2 class="section-title">🛠️ Essential Tools & Platforms</h2>
+            
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon">🏘️</div>
+                        <div class="tool-title">Property Listing Sites</div>
+                    </div>
+                    <div class="tool-description">Post your listings here to reach thousands of buyers/tenants</div>
+                    <ul class="tool-features">
+                        <li><strong>PropertyGuru</strong> (propertyguru.com.my) - Most popular, paid ads</li>
+                        <li><strong>iProperty</strong> (iproperty.com.my) - Second largest</li>
+                        <li><strong>Mudah.my</strong> (mudah.my/property) - Free, good for rentals</li>
+                        <li><strong>Facebook Marketplace</strong> - Free, huge reach</li>
+                        <li><strong>Carlist.my Property</strong> - Growing platform</li>
+                    </ul>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon">💬</div>
+                        <div class="tool-title">Communication Tools</div>
+                    </div>
+                    <div class="tool-description">Manage client relationships and respond quickly</div>
+                    <ul class="tool-features">
+                        <li><strong>WhatsApp Business</strong> - Create broadcast lists, auto-replies</li>
+                        <li><strong>Telegram</strong> - Create property groups, share listings</li>
+                        <li><strong>Canva</strong> (canva.com) - Design property flyers, posts</li>
+                        <li><strong>CapCut</strong> - Edit property videos (TikTok/Reels)</li>
+                    </ul>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon">📊</div>
+                        <div class="tool-title">CRM & Organization</div>
+                    </div>
+                    <div class="tool-description">Track leads, viewings, and follow-ups</div>
+                    <ul class="tool-features">
+                        <li><strong>Google Sheets</strong> - Simple CRM template (FREE)</li>
+                        <li><strong>Notion</strong> (notion.so) - All-in-one workspace (FREE)</li>
+                        <li><strong>Trello</strong> (trello.com) - Visual task management (FREE)</li>
+                        <li><strong>Google Calendar</strong> - Schedule viewings, follow-ups</li>
+                    </ul>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon">🔍</div>
+                        <div class="tool-title">Research Tools</div>
+                    </div>
+                    <div class="tool-description">Find FSBO listings, market data, property info</div>
+                    <ul class="tool-features">
+                        <li><strong>JPPH Data</strong> (jpph.gov.my) - Official property transaction data</li>
+                        <li><strong>Brickz.my</strong> - Transaction data (some free, paid reports)</li>
+                        <li><strong>Google Maps</strong> - Area research, nearby amenities</li>
+                        <li><strong>Facebook Groups</strong> - "Jual Beli Rumah [Area]", REN networking groups</li>
+                    </ul>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon">📱</div>
+                        <div class="tool-title">Social Media</div>
+                    </div>
+                    <div class="tool-description">Build your personal brand and attract clients</div>
+                    <ul class="tool-features">
+                        <li><strong>Facebook Page</strong> - Create "Nurul Nadiah Property" page</li>
+                        <li><strong>TikTok</strong> - Post property tours, tips (viral potential!)</li>
+                        <li><strong>Instagram</strong> - Visual property content, stories</li>
+                        <li><strong>LinkedIn</strong> - Professional networking, investor clients</li>
+                    </ul>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon">📄</div>
+                        <div class="tool-title">Document Templates</div>
+                    </div>
+                    <div class="tool-description">Prepare SPA, tenancy agreements, viewing forms</div>
+                    <ul class="tool-features">
+                        <li>Your agency's standard templates (ask your mentor/broker)</li>
+                        <li>Viewing feedback form</li>
+                        <li>Offer to Purchase letter</li>
+                        <li>Valuation comparison report</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">📅 Daily Action Plan (With Step-by-Step Guides)</h2>
+            
+            <div class="timeline">
+                <!-- SATURDAY -->
+                <div class="day-card">
+                    <div class="day-header">
+                        <div>
+                            <div class="day-title">Saturday</div>
+                            <div class="day-date">June 21, 2026</div>
+                        </div>
+                        <div class="day-badge">Planning & Setup</div>
+                    </div>
+                    <ul class="task-list">
+                        <li class="task-item">
+                            <div class="task-header">
+                                <div class="task-checkbox"></div>
+                                <div class="task-text">Set up Google Sheets CRM (track all leads here)</div>
+                                <span class="task-priority priority-high">HIGH</span>
+                            </div>
+                            <div class="task-details">
+                                <div class="task-details-title">📖 How to do this:</div>
+                                <ul>
+                                    <li>Go to sheets.google.com → Blank spreadsheet</li>
+                                    <li>Create columns: Name | Phone | Email | Interest (Buy/Rent) | Budget | Area | Status (New/Contacted/Viewing/Negotiating/Closed) | Notes</li>
+                                    <li>Add tabs: "Leads", "Viewings", "Follow-ups"</li>
+                                    <li>Save as "REN CRM - June 2026"</li>
+                                </ul>
+                            </div>
+                        </li>
+
+                        <li class="task-item">
+                            <div class="task-header">
+                                <div class="task-checkbox"></div>
+                                <div class="task-text">Create WhatsApp broadcast lists (minimum 50 contacts)</div>
+                                <span class="task-priority priority-high">HIGH</span>
+                            </div>
+                            <div class="task-details">
+                                <div class="task-details-title">📖 How to do this:</div>
+                                <ul>
+                                    <li>Open WhatsApp → Menu (⋮) → New broadcast</li>
+                                    <li>Name it: "Potential Buyers", "Potential Tenants", "Owners"</li>
+                                    <li>Add contacts from your phonebook, previous clients, friends/family</li>
+                                    <li>Goal: 50+ people per list by end of day</li>
+                                </ul>
+                            </div>
+                        </li>
+
+                        <li class="task-item">
+                            <div class="task-header">
+                                <div class="task-checkbox"></div>
+                                <div class="task-text">Create 3 property listing templates (Canva)</div>
+                                <span class="task-priority priority-high">HIGH</span>
+                            </div>
+                            <div class="task-details">
+                                <div class="task-details-title">📖 How to do this:</div>
+                                <ul>
+                                    <li>Go to canva.com → Search "real estate flyer"</li>
+                                    <li>Pick 3 templates you like → Customize with your details</li>
+                                    <li>Template 1: "For Sale" - Include: Photo, address, bedrooms/bathrooms, price, your contact</li>
+                                    <li>Template 2: "For Rent" - Same format</li>
+                                    <li>Template 3: "Open House" event announcement</li>
+                                    <li>Download as PNG and PDF</li>
+                                </ul>
+                                <div class="template-box">
+                                    <div class="template-title">Sample listing description:</div>
+                                    <div class="template-code">🏠 FOR SALE: [Address]
+✓ [Number] bedrooms, [Number] bathrooms
+✓ [Size] sqft
+✓ [Key features: renovated, pool, near MRT, etc.]
+✓ Asking: RM[Price] (negotiable)
+
+📞 Call/WhatsApp: [Your Name] - 01X-XXX XXXX
+🏢 REN: [Your REN number]
+
+DM for viewing slots!</div>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="task-item">
+                            <div class="task-header">
+                                <div class="task-checkbox"></div>
+                                <div class="task-text">Research your area: Top 3 hotspots for property</div>
+                                <span class="task-priority priority-medium">MEDIUM</span>
+                            </div>
+                            <div class="task-details">
+                                <div class="task-details-title">📖 How to do this:</div>
+                                <ul>
+                                    <li>Pick 3 areas you know well (or want to specialize in)</li>
+                                    <li>Visit Mudah.my/PropertyGuru → Filter by area → Note: average prices, what's selling fast</li>
+                                    <li>Check Brickz.my for recent transaction data</li>
+                                    <li>Write down: "In [Area], 2-3 bedroom condos RM300k-500k sell within 2 months"</li>
+                                    <li>This knowledge helps you advise clients confidently</li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- SUNDAY -->
+                <div class="day-card">
+                    <div class="day-header">
+                        <div>
+                            <div class="day-title">Sunday</div>
+                            <div class="day-date">June 22, 2026</div>
+                        </div>
+                        <div class="day-badge">Outreach Blitz</div>
+                    </div>
+                    <ul class="task-list">
+                        <li class="task-item">
+                            <div class="task-header">
+                                <div class="task-checkbox"></div>
+                                <div class="task-text">WhatsApp blast to 50+ contacts</div>
+                                <span class="task-priority priority-high">HIGH</span>
+                            </div>
+                            <div class="task-details">
+                                <div class="task-details-title">📖 How to do this:</div>
+                                <ul>
+                                    <li>Use your broadcast list → Send personalized message</li>
+                                    <li>Attach one of your Canva flyers</li>
+                                    <li>Best time to send: 10am-12pm or 3pm-5pm Sunday</li>
+                                </ul>
+                                <div class="template-box">
+                                    <div class="template-title">WhatsApp message template:</div>
+                                    <div class="template-code">Hi [Name]! 👋
+
+I'm [Your Name], a licensed REN specializing in [Area]. I have some great properties available:
+
+🏠 [Property 1] - [Brief: e.g. "2br condo near MRT, RM350k"]
+🏠 [Property 2] - [Brief: e.g. "3br terrace, renovated, RM550k"]
+
+Know anyone looking to buy/rent? Happy to help with viewing! 🏡
+
+Reply "INFO" for more details or call 01X-XXX XXXX
+
+Thanks! 🙏</div>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="task-item">
+                            <div class="task-header">
+                                <div class="task-checkbox"></div>
+                                <div class="task-text">Post on Facebook Marketplace (3 different areas)</div>
+                                <span class="task-priority priority-high">HIGH</span>
+                            </div>
+                            <div class="task-details">
+                                <div class="task-details-title">📖 How to do this:</div>
+                                <ul>
+                                    <li>Go to facebook.com/marketplace</li>
+                                    <li>Click "Create New Listing" → Category: Property for Sale/Rent</li>
+                                    <li>Upload 5-10 photos (minimum)</li>
+                                    <li>Title: Keep it catchy - "2BR Condo Near MRT - [Area] - RM[Price]"</li>
+                                    <li>Description: Use your Canva template text</li>
+                                    <li>Post in 3 different location groups (e.g. KL, PJ, Shah Alam)</li>
+                                    <li>Mark as "Available" and refresh/repost every 3-4 days</li>
+                                </ul>
+                            </div>
+                        </li>
+
+                        <li class="task-item">
+                            <div class="task-header">
+                                <div class="task-checkbox"></div>
+                                <div class="task-text">Call 5 existing owners for new listings</div>
+                                <span class="task-priority priority-high">HIGH</span>
+                            </div>
+                            <div class="task-details">
+                                <div class="task-details-title">📖 How to do this:</div>
+                                <ul>
+                                    <li>Check your phone contacts / past clients / friends who own property</li>
+                                    <li>Call them (not WhatsApp - call sounds more professional)</li>
+                                    <li>Script: "Hi [Name], this is Nurul from [Agency]. I'm helping people buy/rent in [Area]. Are you thinking of selling or renting out your property at [Address/area]? I have some interested buyers."</li>
+                                    <li>If yes → Get details, ask to visit for photos, sign agency agreement</li>
+                                    <li>If no → Ask: "Know anyone who might be selling? I can help them too!"</li>
+                                    <li>Update your CRM with every response</li>
+                                </ul>
+                            </div>
+                        </li>
+
+                        <li class="task-item">
+                            <div class="task-header">
+                                <div class="task-checkbox"></div>
+                                <div class="task-text">Join 5 Facebook property groups & introduce yourself</div>
+                                <span class="task-priority priority-medium">MEDIUM</span>
+                            </div>
+                            <div class="task-details">
+                                <div class="task-details-title">📖 How to do this:</div>
+                                <ul>
+                                    <li>Search Facebook for: "Jual Beli Rumah [Your Area]", "Property Malaysia", "REN [Your State]"</li>
+                                    <li>Request to join 5 active groups (1000+ members)</li>
+                                    <li>Post intro: "Hi everyone! I'm Nurul, REN specializing in [Area]. Happy to help with buying/selling/renting. DM me if you need property advice! 🏡"</li>
+                                    <li>Check groups daily for FSBO posts → Contact those owners</li>
+                                </ul>
+                            </div>
+                        </li>
+
+                        <li class="task-item">
+                            <div class="task-header">
+                                <div class="task-checkbox"></div>
+                                <div class="task-text">Respond to ALL inquiries within 1 hour</div>
+                                <span class="task-priority priority-medium">MEDIUM</span>
+                            </div>
+                            <div class="task-details">
+                                <div class="task-details-title">⚠️ Critical rule:</div>
+                                <ul>
+                                    <li>Speed wins deals. Reply faster than other RENs</li>
+                                    <li>Set up WhatsApp Business auto-reply: "Thanks for reaching out! I'll get back to you within 1 hour 🏡"</li>
+                                    <li>Turn on notifications for all platforms</li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- MONDAY -->
+                <div class="day-card">
+                    <div class="day-header">
+                        <div>
+                            <div class="day-title">Monday</div>
+                            <div class="day-date">June 23, 2026</div>
+                        </div>
+                        <div class="day-badge">Follow-up Day</div>
+                    </div>
+                    <ul class="task-list">
+                        <li class="task-item">
+                            <div class="task-header">
+                                <div class="task-checkbox"></div>
+                                <div class="task-text">Follow up ALL Sunday inquiries (call > WhatsApp)</div>
+                                <span class="task-priority priority-high">HIGH</span>
+                            </div>
+                            <div class="task-details">
+                                <div class="task-details-title">📖 How to do this:</div>
+                                <ul>
+                                    <li>Open your CRM → Filter by "Status: New" from Sunday</li>
+                                    <li>Call each one (not WhatsApp): "Hi [Name], thanks for your interest in [Property]. Are you free for a viewing this week?"</li>
+                                    <li>Ask qualifying questions: Budget? Timeline? Pre-approved for loan?</li>
+                                    <li>Update CRM with notes after each call</li>
+                                </ul>
+                            </div>
+                        </li>
+
+                        <li class="task-item">
+                            <div class="task-header">
+                                <div class="task-checkbox"></div>
+                                <div class="task-text">Schedule 3 property viewings this week</div>
+                                <span class="task-priority priority-high">HIGH</span>
+                            </div>
+                            <div class="task-details">
+                                <div class="task-details-title">📖 How to do this:</div>
+                                <ul>
+                                    <li>During follow-up calls: "I have [Property] available. Can you come view it [Day] at [Time]?"</li>
+                                    <li>Offer 2 time slots to make it easy</li>
+                                    <li>Send Google Calendar invite with: Address, what to bring (IC for access), parking info</li>
+                                    <li>Day before viewing: Send reminder WhatsApp</li>
+                                </ul>
+                            </div>
+                        </li>
+
+                        <li class="task-item">
+                            <div class="task-header">
+                                <div class="task-checkbox"></div>
+                                <div class="task-text">Post on PropertyGuru/iProperty (if subscribed)</div>
+                                <span class="task-priority priority-medium">MEDIUM</span>
+                            </div>
+                            <div class="task-details">
+                                <div class="task-details-title">📖 How to do this:</div>
+                                <ul>
+                                    <li>If your agency has subscription → Login to agent portal</li>
+                                    <li>Upload listing with 10+ photos, detailed description, floor plan</li>
+                                    <li>If no subscription → Focus on free platforms (Mudah, Facebook)</li>
+                                    <li>Refresh/repost every 3 days to stay on top</li>
+                                </ul>
+                            </div>
+                        </li>
+
+                        <li class="task-item">
+                            <div class="task-header">
+                                <div class="task-checkbox"></div>
+                                <div class="task-text">Network with 3 RENs for referral deals</div>
+                                <span class="task-priority priority-medium">MEDIUM</span>
+                            </div>
+                            <div class="task-details">
+                                <div class="task-details-title">📖 How to do this:</div>
+                                <ul>
+                                    <li>Ask your mentor/broker: "Who are active RENs in [Area]?"</li>
+                                    <li>WhatsApp them: "Hi, I'm Nurul from [Agency]. I have [Property] if you have buyers. Let's co-broke? Happy to split commission 50/50."</li>
+                                    <li>Join REN networking groups (ask broker for invites)</li>
+                                    <li>Co-broke deals = faster closings!</li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- TUESDAY -->
+                <div class="day-card">
+                    <div class="day-header">
+                        <div>
+                            <div class="day-title">Tuesday</div>
+                            <div class="day-date">June 24, 2026</div>
+                        </div>
+                        <div class="day-badge">Viewing Day</div>
+                    </div>
+                    <ul class="task-list">
+                        <li class="task-item">
+                            <div class="task-header">
+                                <div class="task-checkbox"></div>
+                                <div class="task-text">Conduct 2 property viewings (morning & afternoon)</div>
+                                <span class="task-priority priority-high">HIGH</span>
+                            </div>
+                            <div class="task-details">
+                                <div class="task-details-title">📖 How to do this:</div>
+                                <ul>
+                                    <li>Arrive 15 mins early → Open all windows, turn on lights</li>
+                                    <li>Bring: Floor plan, recent transaction data (Brickz.my printout), agency agreement forms</li>
+                                    <li>During viewing: Highlight 3 key features, mention nearby amenities, schools, transport</li>
+                                    <li>Ask: "What do you think? How does it compare to your needs?"</li>
+                                    <li>If they're interested: "Can I know your budget? Are you pre-approved for a loan?"</li>
+                                    <li>Take notes immediately after (use phone notes app)</li>
+                                </ul>
+                            </div>
+                        </li>
+
+                        <li class="task-item">
+                            <div class="task-header">
+                                <div class="task-checkbox"></div>
+                                <div class="task-text">Send viewing follow-up within 2 hours</div>
+                                <span class="task-priority priority-high">HIGH</span>
+                            </div>
+                            <div class="task-details">
+                                <div class="task-details-title">📖 How to do this:</div>
+                                <ul>
+                                    <li>WhatsApp within 2 hours of viewing (while property is fresh in their mind)</li>
+                                    <li>Script: "Hi [Name], thanks for coming today! What did you think of [Property]? Any questions? If you're interested, I can prepare an offer letter for you."</li>
+                                    <li>If they're hesitant: "I have other viewings scheduled this week. Let me know if you want to proceed so I can hold it for you."</li>
+                                </ul>
+                            </div>
+                        </li>
+
+                        <li class="task-item">
+                            <div class="task-header">
+                                <div class="task-checkbox"></div>
+                                <div class="task-text">Cold call 10 FSBO (For Sale By Owner) listings</div>
+                                <span class="task-priority priority-medium">MEDIUM</span>
+                            </div>
+                            <div class="task-details">
+                                <div class="task-details-title">📖 How to do this:</div>
+                                <ul>
+                                    <li>Go to Mudah.my, Facebook Marketplace → Search your area</li>
+                                    <li>Filter: "By Owner" (not agents)</li>
+                                    <li>Call: "Hi, I saw your property for sale. I'm a licensed REN with buyers looking in [Area]. Can I help you sell faster? I can market it to my network at no upfront cost - I only get paid when it sells."</li>
+                                    <li>If interested → Arrange to visit, take photos, sign exclusive/non-exclusive agency agreement</li>
+                                    <li>Goal: Get 2-3 new listings from these calls</li>
+                                </ul>
+                            </div>
+                        </li>
+
+                        <li class="task-item">
+                            <div class="task-header">
+                                <div class="task-checkbox"></div>
+                                <div class="task-text">Update CRM with all new leads & notes</div>
+                                <span class="task-priority priority-low">LOW</span>
+                            </div>
+                            <div class="task-details">
+                                <div class="task-details-title">⚠️ Why this matters:</div>
+                                <ul>
+                                    <li>If you don't track leads, you'll forget who to follow up</li>
+                                    <li>Update after every interaction (call, WhatsApp, viewing)</li>
+                                    <li>Set reminders: "Follow up [Name] in 3 days"</li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- WEDNESDAY -->
+                <div class="day-card">
+                    <div class="day-header">
+                        <div>
+                            <div class="day-title">Wednesday</div>
+                            <div class="day-date">June 25, 2026</div>
+                        </div>
+                        <div class="day-badge">Closing Day</div>
+                    </div>
+                    <ul class="task-list">
+                        <li class="task-item">
+                            <div class="task-header">
+                                <div class="task-checkbox"></div>
+                                <div class="task-text">Negotiate with serious prospects</div>
+                                <span class="task-priority priority-high">HIGH</span>
+                            </div>
+                            <div class="task-details">
+                                <div class="task-details-title">📖 How to do this:</div>
+                                <ul>
+                                    <li>Identify hot leads from your CRM: "Status: Viewed + Interested"</li>
+                                    <li>Call them: "Hi [Name], are you ready to move forward? I can prepare an Offer to Purchase letter for you."</li>
+                                    <li>Get their offer: Price, earnest deposit (usually 1-2%), timeline</li>
+                                    <li>Present to owner: "I have an offer of RM[Price]. The buyer is serious - pre-approved for loan, can close by [Date]."</li>
+                                    <li>If owner counters: "Owner is asking RM[Price]. Can you meet in the middle at RM[Price]?"</li>
+                                </ul>
+                            </div>
+                        </li>
+
+                        <li class="task-item">
+                            <div class="task-header">
+                                <div class="task-checkbox"></div>
+                                <div class="task-text">Prepare Offer to Purchase / SPA documents</div>
+                                <span class="task-priority priority-high">HIGH</span>
+                            </div>
+                            <div class="task-details">
+                                <div class="task-details-title">📖 How to do this:</div>
+                                <ul>
+                                    <li>Ask your broker/mentor for template: "Offer to Purchase" letter</li>
+                                    <li>Fill in: Buyer details, property address, offer price, earnest deposit amount, conditions (loan approval, vacancy date)</li>
+                                    <li>Send to buyer for signature → Collect earnest deposit cheque (payable to owner/lawyer)</li>
+                                    <li>Forward to owner for acceptance</li>
+                                    <li>Once accepted → Engage lawyer for SPA</li>
+                                </ul>
+                            </div>
+                        </li>
+
+                        <li class="task-item">
+                            <div class="task-header">
+                                <div class="task-checkbox"></div>
+                                <div class="task-text">New outreach: Contact 20 fresh prospects</div>
+                                <span class="task-priority priority-medium">MEDIUM</span>
+                            </div>
+                            <div class="task-details">
+                                <div class="task-details-title">📖 How to do this:</div>
+                                <ul>
+                                    <li>Go to your broadcast list → Add 20 new contacts (friends, family, colleagues)</li>
+                                    <li>Or post on social media: "Looking for buyers/tenants for [Property]. Know anyone?"</li>
+                                    <li>Ask every person you talk to: "Do you know anyone looking to buy/rent? I give referral gifts!"</li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- THURSDAY -->
+                <div class="day-card">
+                    <div class="day-header">
+                        <div>
+                            <div class="day-title">Thursday</div>
+                            <div class="day-date">June 26, 2026</div>
+                        </div>
+                        <div class="day-badge">Push Hard</div>
+                    </div>
+                    <ul class="task-list">
+                        <li class="task-item">
+                            <div class="task-header">
+                                <div class="task-checkbox"></div>
+                                <div class="task-text">Finalize 1-2 deals (get earnest deposit signed)</div>
+                                <span class="task-priority priority-high">HIGH</span>
+                            </div>
+                            <div class="task-details">
+                                <div class="task-details-title">📖 How to do this:</div>
+                                <ul>
+                                    <li>Urgently follow up on all pending offers: "Hi [Name], owner needs decision by Friday. Can you sign the offer letter today?"</li>
+                                    <li>Remove objections: "Worried about price? I can negotiate. Worried about loan? I know a banker who can help."</li>
+                                    <li>Make it easy: "I can come to you to sign. What time works?"</li>
+                                </ul>
+                            </div>
+                        </li>
+
+                        <li class="task-item">
+                            <div class="task-header">
+                                <div class="task-checkbox"></div>
+                                <div class="task-text">Coordinate with lawyer/banker for paperwork</div>
+                                <span class="task-priority priority-medium">MEDIUM</span>
+                            </div>
+                            <div class="task-details">
+                                <div class="task-details-title">📖 How to do this:</div>
+                                <ul>
+                                    <li>Once offer accepted → Forward signed Offer to Purchase to appointed lawyer</li>
+                                    <li>Lawyer will prepare SPA (Sale & Purchase Agreement)</li>
+                                    <li>Help buyer with loan application: "Here's my banker's contact - she can process your loan fast"</li>
+                                    <li>Track progress: "Lawyer sent SPA to parties. Valuation done. Loan approved."</li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- FRIDAY -->
+                <div class="day-card">
+                    <div class="day-header">
+                        <div>
+                            <div class="day-title">Friday</div>
+                            <div class="day-date">June 27, 2026</div>
+                        </div>
+                        <div class="day-badge">Close & Review</div>
+                    </div>
+                    <ul class="task-list">
+                        <li class="task-item">
+                            <div class="task-header">
+                                <div class="task-checkbox"></div>
+                                <div class="task-text">Complete SPA signing / collect deposit</div>
+                                <span class="task-priority priority-high">HIGH</span>
+                            </div>
+                            <div class="task-details">
+                                <div class="task-details-title">📖 How to do this:</div>
+                                <ul>
+                                    <li>Attend SPA signing at lawyer's office (if possible)</li>
+                                    <li>Ensure earnest deposit (1-2%) is paid</li>
+                                    <li>Congratulate your client! 🎉 Take photo (with permission) for social media</li>
+                                    <li>Ask for referral: "Know anyone else who needs help buying/selling?"</li>
+                                </ul>
+                            </div>
+                        </li>
+
+                        <li class="task-item">
+                            <div class="task-header">
+                                <div class="task-checkbox"></div>
+                                <div class="task-text">Review week's progress - What worked? What didn't?</div>
+                                <span class="task-priority priority-medium">MEDIUM</span>
+                            </div>
+                            <div class="task-details">
+                                <div class="task-details-title">📖 Questions to ask yourself:</div>
+                                <ul>
+                                    <li>How many new listings did I get? (Target: 5+)</li>
+                                    <li>How many quality prospects? (Target: 10+)</li>
+                                    <li>How many viewings conducted? (Target: 5+)</li>
+                                    <li>How many deals closed? (Target: 2)</li>
+                                    <li>Which platform gave best leads? (Facebook? Mudah? WhatsApp?)</li>
+                                    <li>What should I double down on next week?</li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- WEEKEND -->
+                <div class="day-card">
+                    <div class="day-header">
+                        <div>
+                            <div class="day-title">Weekend Buffer</div>
+                            <div class="day-date">June 28-29, 2026</div>
+                        </div>
+                        <div class="day-badge">Backup Days</div>
+                    </div>
+                    <ul class="task-list">
+                        <li class="task-item">
+                            <div class="task-header">
+                                <div class="task-checkbox"></div>
+                                <div class="task-text">Any pending viewings / last-minute opportunities</div>
+                                <span class="task-priority priority-high">HIGH</span>
+                            </div>
+                        </li>
+                        <li class="task-item">
+                            <div class="task-header">
+                                <div class="task-checkbox"></div>
+                                <div class="task-text">Final push for deals before June 30</div>
+                                <span class="task-priority priority-high">HIGH</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <h2 class="section-title">📊 Progress Tracker</h2>
+            
+            <div class="metric-label">Overall Completion</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="overallProgress">0%</div>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value" id="listingsCount">0</div>
+                    <div class="metric-label">Listings Secured</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="prospectsCount">0</div>
+                    <div class="metric-label">Quality Prospects</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="viewingsCount">0</div>
+                    <div class="metric-label">Viewings Done</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="dealsCount">0</div>
+                    <div class="metric-label">Deals Closed</div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>💪 You got this, Nurul! Remember: Every "no" gets you closer to a "yes". Keep pushing!</p>
+            <p style="margin-top: 10px;">Last updated: <span id="lastUpdate"></span></p>
+        </footer>
+    </div>
+
+    <script>
+        // Task checkbox functionality
+        document.querySelectorAll('.task-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('click', function() {
+                this.classList.toggle('checked');
+                const taskItem = this.closest('.task-item');
+                taskItem.classList.toggle('completed');
+                updateProgress();
+            });
+        });
+
+        // Update progress
+        function updateProgress() {
+            const totalTasks = document.querySelectorAll('.task-item').length;
+            const completedTasks = document.querySelectorAll('.task-item.completed').length;
+            const percentage = Math.round((completedTasks / totalTasks) * 100);
+            
+            const progressFill = document.getElementById('overallProgress');
+            progressFill.style.width = percentage + '%';
+            progressFill.textContent = percentage + '%';
+        }
+
+        // Initial update
+        updateProgress();
+
+        // Set last update date
+        document.getElementById('lastUpdate').textContent = new Date().toLocaleDateString('en-MY', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+    </script>
+</body>
+</html>
